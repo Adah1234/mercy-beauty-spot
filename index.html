@@ -140,6 +140,25 @@ nav{background:rgba(29,8,48,.92);backdrop-filter:blur(10px);-webkit-backdrop-fil
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),260px));gap:16px}
 .vids video{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 28px rgba(91,31,134,.25)}
 @media(max-width:600px){nav .links a{padding:8px 7px;font-size:15px}}
+.botbtn{position:fixed;right:16px;bottom:20px;z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#7b2fb5,#5b1f86);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(91,31,134,.45)}
+.botdot{width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,79,163,.3)}
+.bot{position:fixed;right:16px;bottom:80px;z-index:31;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.bot[hidden]{display:none}
+.bot header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(135deg,#6a24a0,#3b0f5e);color:#fff}
+.bot header span{display:block;font-size:13px;color:#e3d2f0}
+.bot header button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.m.b{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--clay);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m a.btn{margin-top:8px;min-height:38px;font-size:14px;padding:0 14px;white-space:normal;text-align:center}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+.quick button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.quick button:hover{border-color:var(--sun)}
+#botForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#botForm input{flex:1;min-height:44px;border-radius:999px}
+#botForm button{width:44px;height:44px;border:0;border-radius:50%;background:var(--sun);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:700px){.botbtn{bottom:84px}.bot{right:8px;left:8px;width:auto;bottom:140px;height:min(520px,calc(100vh - 170px))}}
 footer{background:#0e0a10;color:#d8c8e0;border-top:3px solid var(--sun);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -224,6 +243,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div><h3>Good to know</h3><p style="margin:0">Prices are negotiable — tell us your style and budget. For mobile visits we agree any transport cost when we confirm. Please arrive (or be ready) with hair washed and detangled for braids.</p></div>
 </div></section>
 <div class="callbar" data-contact aria-label="Contact the salon"></div>
+<button class="botbtn" id="botBtn" type="button" aria-expanded="false" aria-controls="bot"><span class="botdot"></span>Ask us</button>
+<section class="bot" id="bot" hidden aria-label="Mercy Beauty Spot assistant">
+  <header><div><b>Mercy Beauty Spot</b><span>Quick answers · replies instantly</span></div><button type="button" id="botClose" aria-label="Close chat">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="botForm" autocomplete="off"><input id="botIn" placeholder="Type your question…" aria-label="Your question" maxlength="200"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+
 <footer class="band" style="padding-block:20px"><div class="wrap"><span>© Mercy Beauty Spot, Maya · Masaka Road</span><a href="#top">Back to top</a></div></footer>
 
 <script id="state" type="application/json">{"bookings":[]}</script>
@@ -438,6 +465,73 @@ const stepW = () => ($('strip').firstElementChild?.getBoundingClientRect().width
 $('wPrev').addEventListener('click',()=>$('strip').scrollBy({left:-stepW()*2,behavior:'smooth'}));
 $('wNext').addEventListener('click',()=>$('strip').scrollBy({left:stepW()*2,behavior:'smooth'}));
 $('strip').addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('wNext').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('wPrev').click();} });
+/* ---------- chat assistant (answers from the salon's own info) ---------- */
+{
+const box=$('msgs'), WA_NUM=String(SALON.whatsapp||'').replace(/\D/g,'');
+const waLink=t=>`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`;
+const styleList=STYLES.map(s=>s.name).join(', ');
+const A={
+ hello:"Hello! 👋 I'm the Mercy Beauty Spot assistant. Ask me about styles, prices, our location, mobile visits, lessons or booking.",
+ location:"We're in Maya, on Masaka Road. We're also a mobile salon, so we can come to your home, office or event.",
+ mobile:"Yes, we come to you! 🚗 Choose \"Come to me (mobile salon)\" in the booking form and tell us your location. Any transport cost is agreed when we confirm.",
+ price:"Our prices are negotiable 💜 Tell us the style you want and your budget, and we'll agree a fair price when we confirm on WhatsApp.",
+ hours:"Our hours are flexible, by appointment. Early mornings, evenings and weekends can be arranged. Pick a preferred time in the booking form and we'll confirm.",
+ book:"Booking takes a minute:\n1. Pick a style or service\n2. Choose a date and preferred time\n3. Say where (our spot in Maya or your place)\n4. Tap \"Send booking on WhatsApp\"",
+ services:"We do braids, cornrows, twists, locs, natural styles, kids' styles, wig installation, makeup and salon lessons. We're also a mobile salon.",
+ styles:"Our hairstyles: "+styleList+". Tap \"Styles\" in the menu to see photos.",
+ lessons:"Yes, we offer salon lessons 🎓 Learn braiding, wig making and styling, hands-on with our stylists. Fees and schedule are arranged with you — message us to start.",
+ makeup:"Yes, we do makeup 💄: everyday, party and bridal, matched to your skin tone. Choose \"Makeup\" in the booking form.",
+ wig:"We do wig installation: frontal and closure installs, customising and restyling. Choose \"Frontal wig install\" in the booking form.",
+ kids:"We love doing kids' hair! Cornrows with beads, patterned cornrows and ponytails. See the Kids filter in the lookbook.",
+ stylists:"We have 3–4 stylists, including Justine. Choose \"Any stylist\" or Justine when you book.",
+ contact:`Call ${SALON.phoneText||''} or WhatsApp 0758 644770.`,
+ hair:"Please come with hair washed and detangled for braids. If you need braiding hair, ask us when you book and we'll advise or arrange it.",
+ pay:"For payment options, please ask us on WhatsApp when you confirm your booking.",
+ thanks:"You're welcome! 💜 Anything else I can help with?"
+};
+const RULES=[
+ ['hello',/\b(hi|hello|hey|good (morning|afternoon|evening)|oli otya|gyebale)\b/],
+ ['thanks',/\b(thanks|thank you|webale)\b/],
+ ['lessons',/\b(lesson|class|train|learn|course|school|teach)/],
+ ['makeup',/\b(make ?up|makeup|bridal|face beat|glam)/],
+ ['wig',/\b(wig|frontal|closure|lace)/],
+ ['mobile',/\b(mobile|come to (me|my)|home service|my (home|house|place)|travel|visit me|transport)/],
+ ['price',/\b(price|cost|how much|charge|fee|cheap|budget|ugx|shilling|negotia)/],
+ ['pay',/\b(pay|payment|momo|mobile money|airtel|cash|mtn)\b/],
+ ['hours',/\b(hour|open|close|time|when|today|tomorrow|weekend|sunday|evening|morning)/],
+ ['location',/\b(where|location|located|address|direction|find you|maya|masaka)/],
+ ['book',/\b(book|appointment|reserve|schedule|slot)/],
+ ['contact',/\b(call|phone|number|contact|whatsapp|reach)/],
+ ['stylists',/\b(stylist|justine|who does|braider)/],
+ ['kids',/\b(kid|child|children|daughter|girl|baby|school)/],
+ ['hair',/\b(bring|attachment|extension|braiding hair|wash)/],
+ ['services',/\b(service|offer|do you do|what do you)/],
+ ['styles',/\b(style|hairstyle|braid|cornrow|twist|loc|afro|bun)s?\b/]
+];
+function add(text,who,extra){ const d=document.createElement('div'); d.className='m '+who; d.textContent=text; if(extra) d.insertAdjacentHTML('beforeend',extra); box.appendChild(d); box.scrollTop=box.scrollHeight; }
+function answer(q){
+  const t=q.toLowerCase();
+  const st=STYLES.find(s=>t.includes(s.name.toLowerCase().split(' (')[0]) || t.includes(s.id));
+  if(st) return [`${st.name}: ${st.desc} It takes about ${st.hrs}, and the price is negotiable.`, `<br><a class="btn clay" href="#book" data-pick="${st.id}">Book ${esc(st.name)}</a>`];
+  const hit=RULES.find(([,re])=>re.test(t));
+  if(hit){ const k=hit[0]; let x='';
+    if(k==='book') x='<br><a class="btn clay" href="#book">Go to booking</a>';
+    if(k==='contact'||k==='lessons'||k==='pay') x=WA_NUM?`<br><a class="btn wa" href="${waLink("Hello Mercy Beauty Spot, "+(k==='lessons'?"I'd like to know about salon lessons.":"I have a question."))}" target="_blank" rel="noopener">Message us on WhatsApp</a>`:'';
+    return [A[k],x]; }
+  return ["I'm not sure about that one, but our team can help right away on WhatsApp.", WA_NUM?`<br><a class="btn wa" href="${waLink('Hello Mercy Beauty Spot, '+q)}" target="_blank" rel="noopener">Ask on WhatsApp</a>`:''];
+}
+function ask(q){ q=q.trim(); if(!q) return; add(q,'u'); setTimeout(()=>{ const [a,x]=answer(q); add(a,'b',x); },350); }
+const QUICK=['Prices','Where are you?','Do you come to me?','Book','Salon lessons','Makeup','Hours'];
+$('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
+$('quick').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) ask(b.textContent); });
+$('botForm').addEventListener('submit',e=>{ e.preventDefault(); ask($('botIn').value); $('botIn').value=''; });
+box.addEventListener('click',e=>{ const a=e.target.closest('[data-pick]'); if(a){ $('style').value=a.dataset.pick; updatePicked(); } if(e.target.closest('a[href="#book"]')) toggle(false); });
+let started=false;
+function toggle(open){ $('bot').hidden=!open; $('botBtn').setAttribute('aria-expanded',open); if(open){ if(!started){ started=true; add(A.hello,'b'); } setTimeout(()=>$('botIn').focus({preventScroll:true}),50); } }
+$('botBtn').addEventListener('click',()=>toggle($('bot').hidden));
+$('botClose').addEventListener('click',()=>toggle(false));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('bot').hidden) toggle(false); });
+}
 renderGrid(); updatePicked(); renderSlots(); renderOwner();
 }
 </script>
