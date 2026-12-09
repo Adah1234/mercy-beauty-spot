@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercy Beauty Spot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: glamorous, warm mobile beauty salon on Masaka Road
+   IDEA: a beauty-counter lookbook: velvet purple, pink lights, black lacquer
+   PICTURE: the hero photo framed in a pink glow; real style photos in the lookbook
+   COLOUR and TYPE: royal purple fields, hot pink accent, black support; Montserrat + Inter
+   LAYOUT: full-bleed purple hero, lookbook grid with filters, services, black booking band, visit, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0610);--ink:light-dark(#1a0d1f,#f6ecf8);--soft:light-dark(#6a5470,#c6b1cc);
+--card:light-dark(#fdf3fa,#1a0f20);--line:light-dark(#f1d6ea,#352240);
+--clay:#5b1f86;--clay2:light-dark(#4a176f,#9b4fd1);--leaf:#0e0a10;--sun:#ff4fa3;--skin:#6b3e26;--hair:#1b100b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700;letter-spacing:-.01em}h1 em{font-style:normal;color:var(--sun)}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600;line-height:1.2}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.sun{background:linear-gradient(135deg,#ff6fb5,#e6338a);color:#fff;box-shadow:0 8px 22px rgba(255,79,163,.35)}.btn.sun:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.clay{background:var(--clay);color:#fff}.btn.clay:hover{background:var(--clay2)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--clay);color:#fff;padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1e8,#ff4fa3 55%,#a1186a);display:inline-block;box-shadow:0 0 14px rgba(255,79,163,.7)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav .links a:hover{background:rgba(255,255,255,.14)}
+/* hero */
+.hero{background:var(--clay);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end}
+.hero .copy{padding-bottom:clamp(28px,4vw,56px);align-self:center}
+.hero p{font-size:17px;max-width:46ch;color:#ecdcf6;margin:16px 0 24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#ecdcf6}
+.hero .facts b{display:block;font-size:24px;color:#fff;font-family:Montserrat,system-ui,sans-serif;font-weight:700}
+.portrait{aspect-ratio:1/1.02;width:100%;height:auto;max-height:540px;display:block;object-fit:cover;object-position:50% 45%;border-radius:28px 28px 0 0;box-shadow:0 -10px 0 var(--sun)}
+.kitenge{height:10px;background:linear-gradient(90deg,#0e0a10,var(--clay) 30%,var(--sun) 50%,var(--clay) 70%,#0e0a10)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero .copy{padding-bottom:0}.portrait{max-height:360px}}
+/* lookbook */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head p{color:var(--soft);margin:8px 0 0;max-width:56ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;margin-bottom:8px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.search{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px;width:min(100%,280px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.style{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.style svg,.style img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--line)}
+.picked img{width:56px;height:56px;flex:none;border-radius:10px;object-fit:cover}
+.style .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.style .meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:14px}
+.style .price{font-weight:600;color:var(--ink);white-space:nowrap}
+.style .tag{font-size:13px;color:var(--leaf);font-weight:600}
+.style p{margin:0;font-size:15px;color:var(--soft);flex:1}
+.style .btn{margin-top:8px;width:100%}
+.empty{padding:32px;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:18px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.style .body{padding:10px 12px 12px}.style p{display:none}h3{font-size:15px}.style .meta{flex-direction:column;gap:0}}
+/* booking */
+.booking{background:var(--leaf);color:#fff}
+.booking .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:start}
+.booking .intro p{color:#d8c8e0;max-width:42ch}
+.booking ol{padding-left:20px;color:#d8c8e0;margin:16px 0 0}.booking li{margin:6px 0}
+form{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.picked{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.picked svg{width:56px;height:56px;flex:none;border-radius:10px}
+.picked b{display:block}.picked span{font-size:14px;color:var(--soft)}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;white-space:nowrap}
+.slot[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#fff}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.legend{font-size:13px;color:var(--soft);font-weight:400}
+.err{color:var(--clay2);font-size:14px;min-height:1em;margin:0}
+.done{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.done .ref{font-family:Montserrat,system-ui,sans-serif;font-size:32px;color:var(--sun)}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}.done dt{color:var(--soft)}.done dd{margin:0;font-weight:600}
+@media(max-width:600px){.booking .wrap{grid-template-columns:1fr}}
+/* owner list */
+details.owner{margin-top:28px;background:rgba(0,0,0,.16);border-radius:16px;padding:4px 16px}
+details.owner summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.blist{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.blist li{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:15px}
+.blist time{font-weight:600;white-space:nowrap}
+.blist button{min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:0 14px;cursor:pointer}
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.visit h3{margin-bottom:10px;color:var(--clay2)}
+.hours{list-style:none;padding:0;margin:0}.hours li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hours span:last-child{white-space:nowrap;font-weight:600}
+
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.contact .btn{gap:8px}.contact svg{width:20px;height:20px;flex:none}
+.btn.wa{background:#1f7a4d;color:#fff}.btn.wa:hover{background:#18653f}
+.hint{font-size:13px;color:var(--soft);margin:8px 0 0}
+.callbar{display:none}
+@media(max-width:700px){.callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.12)}.callbar .btn{width:100%;gap:8px}.callbar svg{width:20px;height:20px}body{padding-bottom:72px}}
+.services{background:var(--card)}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.svc{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.svc svg{width:48px;height:48px;display:block;margin-bottom:10px}.svc p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.hero{background:radial-gradient(ellipse 60% 70% at 85% 40%,rgba(255,79,163,.35),transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(0,0,0,.45),transparent 70%),linear-gradient(160deg,#6a24a0,#3b0f5e 60%,#1d0830)}
+.portrait{box-shadow:0 -8px 0 var(--sun),0 0 60px rgba(255,79,163,.45)!important}
+.booking{background:radial-gradient(ellipse 50% 60% at 100% 0%,rgba(91,31,134,.6),transparent 70%),#0e0a10}
+.booking h2,.services h2,#styles h2{position:relative}
+.booking h2::after,.services h2::after,#styles h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--sun),var(--clay2))}
+.chip[aria-pressed=true]{background:var(--clay);border-color:var(--clay)}
+.style{transition:transform .25s,box-shadow .25s}.style:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(91,31,134,.18)}
+.style .tag{color:var(--clay2)}
+.slot[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+.visit h3{color:var(--clay2)!important}
+nav{background:rgba(29,8,48,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.work{background:linear-gradient(180deg,var(--bg),var(--card))}
+.arrows{display:flex;gap:8px}.arr{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.arr:hover{border-color:var(--sun);color:var(--sun)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip img{flex:0 0 auto;width:min(62vw,240px);aspect-ratio:3/4;height:auto;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:var(--line)}
+.vh{margin:28px 0 12px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),260px));gap:16px}
+.vids video{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 10px 28px rgba(91,31,134,.25)}
+@media(max-width:600px){nav .links a{padding:8px 7px;font-size:15px}}
+footer{background:#0e0a10;color:#d8c8e0;border-top:3px solid var(--sun);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Mercy Beauty Spot</a>
+  <div class="links"><a href="#styles">Styles</a><a href="#work">Our work</a><a href="#services">Services</a><a href="#book">Book</a><a href="#visit">Visit</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="copy">
+    <h1>Hair, makeup and wigs in Maya — <em>or at your door</em></h1>
+    <p>Mercy Beauty Spot is a mobile salon on Masaka Road. Visit our spot in Maya or we come to your home, office or event. Pick a style, choose a time, and we'll confirm on WhatsApp.</p>
+    <div class="cta"><a class="btn sun" href="#book">Book an appointment</a><a class="btn ghost" href="#styles">See hairstyles</a></div>
+    <div class="facts"><div><b>16</b>hairstyles</div><div><b>3–4</b>stylists</div><div><b>Mobile</b>we come to you</div></div>
+  </div>
+  <img class="portrait" src="img/hero.jpg" alt="Box braids with square parts swept into a high bun" width="609" height="780">
+</div></header>
+<div class="kitenge" aria-hidden="true"></div>
+
+<section class="band" id="styles"><div class="wrap">
+  <div class="head">
+    <div><h2>The lookbook</h2><p>Tap a style to book it. Times are a guide; your stylist confirms after a quick look at your hair.</p></div>
+    <input class="search" id="q" type="search" placeholder="Search styles" aria-label="Search styles">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <div class="head"><div><h2>Our work</h2><p>Real clients, done by our stylists — at our spot in Maya and on mobile visits.</p></div>
+    <div class="arrows"><button class="arr" type="button" id="wPrev" aria-label="Previous photos">‹</button><button class="arr" type="button" id="wNext" aria-label="Next photos">›</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photos of our work"></div>
+  <h3 class="vh">Watch us work</h3>
+  <div class="vids">
+    <video controls playsinline preload="none" poster="vid/v1.jpg" width="360" height="640"><source src="vid/v1.mp4" type="video/mp4"></video>
+    <video controls playsinline preload="none" poster="vid/v2.jpg" width="360" height="640"><source src="vid/v2.mp4" type="video/mp4"></video>
+  </div>
+</div></section>
+<section class="band services" id="services"><div class="wrap">
+  <div class="head"><div><h2>More than hair</h2><p>Book any of these the same way — pick it in the booking form.</p></div></div>
+  <div class="svcs">
+    <div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="16" width="26" height="18" rx="3" fill="var(--clay)"/><path d="M30 21h8l6 7v6H30z" fill="var(--sun)"/><circle cx="13" cy="36" r="4.5" fill="var(--ink)"/><circle cx="36" cy="36" r="4.5" fill="var(--ink)"/></svg><h3>Mobile salon</h3><p>We bring the salon to your home, office, wedding or event.</p></div>
+    <div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12q9-4 18 1v25q-9-5-18-1z" fill="var(--clay)"/><path d="M42 12q-9-4-18 1v25q9-5 18-1z" fill="var(--sun)"/></svg><h3>Salon lessons</h3><p>Learn braiding, wig making and styling, hands-on with our stylists.</p></div>
+    <div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="22" width="8" height="20" rx="2" fill="var(--ink)"/><path d="M18 22q6-20 12 0z" fill="var(--clay)"/><circle cx="36" cy="14" r="5" fill="var(--sun)"/></svg><h3>Makeup</h3><p>Everyday, party and bridal makeup, matched to your skin tone.</p></div>
+    <div class="svc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40q-2-30 14-30t14 30q-4-14-6-20-8 4-16 0-2 6-6 20z" fill="var(--ink)"/><ellipse cx="24" cy="26" rx="7" ry="9" fill="var(--clay)"/></svg><h3>Wig installation</h3><p>Frontal and closure installs, customising and restyling.</p></div>
+  </div>
+</div></section>
+<section class="band booking" id="book"><div class="wrap">
+  <div class="intro">
+    <h2>Book an appointment</h2>
+    <p>Choose a service, a time that suits you, and where you'd like it done. Prices are negotiable — we'll agree on yours when we confirm.</p>
+    <ol><li>Pick your style or service</li><li>Choose a date and preferred time</li><li>Tell us where: our spot in Maya or your place</li><li>Send it on WhatsApp</li></ol>
+    <details class="owner" id="owner" hidden><summary id="ownerSum">Salon view: bookings</summary><ul class="blist" id="blist"></ul></details>
+  </div>
+  <div id="formBox">
+    <form id="f" novalidate>
+      <div class="picked" id="picked"></div>
+      <label>Hairstyle<select id="style" required></select></label>
+      <div class="two">
+        <label>Stylist<select id="stylist"></select></label>
+        <label>Date<input id="date" type="date" required></label>
+      </div>
+      <div><label for="slots" style="margin-bottom:6px">Time <span class="legend" id="slotNote"></span></label><div class="slots" id="slots" role="group" aria-label="Available times"></div></div>
+      <div class="two">
+        <label>Your name<input id="name" autocomplete="name" required></label>
+        <label>Phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required></label>
+      </div>
+      <label>Where should we do it?<select id="where"><option value="spot">At Mercy Beauty Spot, Maya</option><option value="mobile">Come to me (mobile salon)</option></select></label>
+      <label id="addrWrap" hidden>Your location <span class="legend">area, landmark or address</span><input id="addr" autocomplete="street-address" placeholder="e.g. Nsangi, near the trading centre"></label>
+      <label>Notes <span class="legend">optional — length, colour, hair you'll bring</span><textarea id="notes"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn clay" type="submit" id="submit">Confirm booking</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="wrap">
+  <div><h3>Find us</h3><p style="margin:0">Maya, Masaka Road<br>Uganda</p><p style="margin:6px 0 0">Mobile salon: we also come to you.</p><p id="callus" style="margin:8px 0 0;font-weight:600"></p><div class="contact" data-contact></div><p class="hint">For a WhatsApp voice or video call, open the WhatsApp chat and tap the phone icon.</p></div>
+  <div><h3>Hours</h3><p style="margin:0">Flexible — by appointment. Early mornings, evenings and weekends can be arranged. Call or WhatsApp to agree a time.</p></div>
+  <div><h3>Good to know</h3><p style="margin:0">Prices are negotiable — tell us your style and budget. For mobile visits we agree any transport cost when we confirm. Please arrive (or be ready) with hair washed and detangled for braids.</p></div>
+</div></section>
+<div class="callbar" data-contact aria-label="Contact the salon"></div>
+<footer class="band" style="padding-block:20px"><div class="wrap"><span>© Mercy Beauty Spot, Maya · Masaka Road</span><a href="#top">Back to top</a></div></footer>
+
+<script id="state" type="application/json">{"bookings":[]}</script>
+<script>
+{
+const SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+/* ===== SALON SETTINGS: edit these before launching ===== */
+const SALON = {
+  whatsapp: '256758644770',  // salon WhatsApp number in international form, digits only, e.g. '256772123456'
+  phoneText: '0758 644770 / 0782 685998',  // numbers shown to customers
+  phone2: '256782685998'  // second number for calls, digits only (leave '' if none)
+};
+/* ======================================================== */
+let state = {bookings:[]};
+try { state = JSON.parse(document.getElementById('state').textContent) || state; } catch(e){}
+if(!Array.isArray(state.bookings)) state.bookings = [];
+
+const STYLES = [
+ {id:'knotless',own:1,img:'knotless',name:'Knotless box braids',cat:'Braids',hrs:'5–6 hrs',desc:'Long, neat box braids with clean square parts.',bg:'#f6d58a'},
+ {id:'cornrows',own:1,img:'cornrows',name:'Cornrows',cat:'Braids',hrs:'1–2 hrs',desc:'Neat rows straight back — great for school, work or under a wig.',bg:'#e8b49d'},
+ {id:'curly',own:1,img:'curly',name:'Cornrows & curly ponytail',cat:'Braids',hrs:'2–3 hrs',desc:'Feed-in cornrows swept up into a full curly ponytail.',bg:'#f2c6b4'},
+ {id:'ghana',own:1,img:'ghana',name:'Box braids top bun',cat:'Braids',hrs:'5–6 hrs',desc:'Box braids with square parts, swept up into a high bun.',bg:'#b9d6c3'},
+ {id:'twists',own:1,img:'twists',name:'Twists',cat:'Braids',hrs:'4–5 hrs',desc:'Chunky twists to the shoulders — light and easy to wear.',bg:'#f2c6b4'},
+ {id:'bantu',img:'bantu',name:'Bantu knots',cat:'Natural',hrs:'1–2 hrs',price:30000,desc:'Sculpted knots — wear them or unravel for curls.',bg:'#f6d58a'},
+ {id:'afro',img:'afro',name:'Afro wash & shape',cat:'Natural',hrs:'1–2 hrs',price:30000,desc:'Deep wash, treatment, blow-out and shape.',bg:'#e8b49d'},
+ {id:'puffs',own:1,img:'puffs',name:'Kids cornrows with beads',cat:'Kids',hrs:'1–2 hrs',desc:'Patterned rows finished with colourful beads.',bg:'#b9d6c3'},
+ {id:'kidspattern',own:1,img:'kidspattern',name:'Kids patterned cornrows',cat:'Kids',hrs:'1–2 hrs',desc:'Curved and zig-zag rows with bead ends — neat for weeks.',bg:'#f6d58a'},
+ {id:'kidspony',own:1,img:'kidspony',name:'Kids cornrows & ponytail',cat:'Kids',hrs:'1–2 hrs',desc:'Side cornrows gathered into a beaded ponytail.',bg:'#e8b49d'},
+ {id:'puffup',own:1,img:'puffup',name:'Cornrows & afro puff',cat:'Natural',hrs:'1–2 hrs',desc:'Cornrows swept up into a big, soft afro puff.',bg:'#f6d58a'},
+ {id:'bun',img:'bun',name:'Sleek low bun',cat:'Natural',hrs:'1 hr',price:25000,desc:'Glossy side-part bun with laid edges. Classy and elegant.',bg:'#e8b49d'},
+ {id:'locs',img:'locs',name:'Faux locs bob',cat:'Locs',hrs:'2–3 hrs',price:50000,desc:'Short soft locs with braided parting and honey-blonde ends.',bg:'#f2c6b4'},
+ {id:'starter',img:'starter',name:'Starter locs',cat:'Locs',hrs:'4–6 hrs',price:150000,desc:'Begin your loc journey with comb coils or twists.',bg:'#f6d58a'},
+ {id:'wig',img:'wig',name:'Frontal wig install',cat:'Wigs & weaves',hrs:'2–3 hrs',price:70000,desc:'Melted lace, customised hairline, styled to finish.',bg:'#e8b49d'},
+ {id:'silk',img:'silk',name:'Silk press',cat:'Wigs & weaves',hrs:'2 hrs',price:45000,desc:'Sleek, swingy straight hair on your natural hair.',bg:'#b9d6c3'},
+];
+STYLES.sort((a,b)=>(b.own||0)-(a.own||0));
+const CATS = ['All','Braids','Natural','Locs','Wigs & weaves','Kids'];
+const STYLISTS = ['Any stylist','Justine'];
+const EXTRA = [
+ {id:'makeup',name:'Makeup (everyday, party or bridal)',hrs:'1–2 hrs'},
+ {id:'lessons',name:'Salon lessons / training',hrs:'by arrangement'},
+ {id:'consult',name:'Not sure yet — talk to us',hrs:'15 min'}
+];
+const ugx = n => 'UGX ' + n.toLocaleString('en-UG');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+/* ---------- hairstyle drawings ---------- */
+const strands = (x0,x1,step,y0,y1,w,extra='') => { let s=''; for(let x=x0;x<=x1;x+=step){ const sway=(x-100)*0.25; s+=`<path d="M${x} ${y0} Q${x+sway*.4} ${(y0+y1)/2} ${x+sway} ${y1}" stroke-width="${w}" ${extra}/>`; } return s; };
+const cap = (c='#1b100b') => `<path d="M60 108 Q58 56 100 54 Q142 56 140 108 Q132 80 100 78 Q68 80 60 108Z" fill="${c}"/>`;
+function hair(id){
+  const H='#1b100b';
+  switch(id){
+   case 'knotless': return {back:`<g fill="none" stroke="${H}" stroke-linecap="round">${strands(56,144,6,80,205,5)}</g>`,front:cap()+`<g stroke="#3a2418" stroke-width="2">${[70,85,100,115,130].map(x=>`<path d="M${x} 62 L${x+(x-100)*.3} 84"/>`).join('')}</g>`};
+   case 'cornrows': return {back:'',front:`<path d="M60 104 Q58 52 100 50 Q142 52 140 104 Q132 76 100 74 Q68 76 60 104Z" fill="${H}"/><g fill="none" stroke="#4a2e1f" stroke-width="2.5">${[66,78,90,100,110,122,134].map(x=>`<path d="M${x} ${x<80||x>120?96:78} Q${100+(x-100)*1.1} 60 ${100+(x-100)*.5} 52"/>`).join('')}</g>`};
+   case 'ghana': return {back:'',front:`<circle cx="100" cy="36" r="22" fill="${H}"/><circle cx="100" cy="36" r="22" fill="none" stroke="#4a2e1f" stroke-width="3" stroke-dasharray="6 5"/><path d="M60 104 Q58 52 100 50 Q142 52 140 104 Q132 76 100 74 Q68 76 60 104Z" fill="${H}"/><g fill="none" stroke="#4a2e1f" stroke-width="4">${[70,86,100,114,130].map(x=>`<path d="M${x} ${x<80||x>120?94:78} Q${100+(x-100)*.9} 60 100 46"/>`).join('')}</g>`};
+   case 'twists': return {back:`<g fill="none" stroke="${H}" stroke-linecap="round">${strands(54,146,7,82,178,7,'stroke-dasharray="5 2"')}</g>`,front:cap()};
+   case 'bantu': return {back:'',front:cap()+[[72,72],[100,62],[128,72],[84,90],[116,90],[62,96],[138,96]].map(([x,y])=>`<circle cx="${x}" cy="${y-8}" r="11" fill="${H}"/><path d="M${x-6} ${y-12} q6 -5 12 0" stroke="#4a2e1f" stroke-width="2" fill="none"/>`).join('')};
+   case 'afro': return {back:`<circle cx="100" cy="88" r="72" fill="${H}"/>${Array.from({length:40},(_,i)=>{const a=i*2.4,r=30+(i%5)*9;return `<circle cx="${100+Math.cos(a)*r}" cy="${84+Math.sin(a)*r*.9}" r="2.2" fill="#3a2418"/>`}).join('')}`,front:''};
+   case 'puffs': return {back:`<circle cx="52" cy="62" r="26" fill="${H}"/><circle cx="148" cy="62" r="26" fill="${H}"/>`,front:cap()+`<rect x="62" y="70" width="12" height="8" rx="3" fill="#f2b705" transform="rotate(-30 68 74)"/><rect x="126" y="70" width="12" height="8" rx="3" fill="#f2b705" transform="rotate(30 132 74)"/>`};
+   case 'locs': return {back:`<g fill="none" stroke="${H}" stroke-linecap="round">${strands(54,146,9,82,214,10)}</g><g fill="none" stroke="#5a3a26" stroke-linecap="round" stroke-width="2" stroke-dasharray="2 7">${strands(54,146,9,82,214,0)}</g>`,front:cap()+`<g fill="none" stroke="${H}" stroke-linecap="round" stroke-width="10"><path d="M76 66 Q66 76 64 96"/><path d="M124 66 Q134 76 136 96"/></g>`};
+   case 'starter': return {back:'',front:`<path d="M58 106 Q54 50 100 46 Q146 50 142 106" fill="${H}"/><g fill="none" stroke="${H}" stroke-linecap="round" stroke-width="9">${[60,72,86,100,114,128,140].map(x=>`<path d="M${x} ${x===60||x===140?96:62} l${(x-100)*.12} ${x===60||x===140?24:-14}"/>`).join('')}</g>`};
+   case 'wig': return {back:`<path d="M58 90 Q50 160 46 210 L154 210 Q150 160 142 90Z" fill="#2a1810"/>`,front:`<path d="M58 112 Q54 52 104 50 Q146 54 142 112 Q138 140 146 170 Q128 120 120 84 Q100 92 80 84 Q66 120 54 170 Q62 140 58 112Z" fill="#2a1810"/><path d="M104 52 Q110 66 120 84" stroke="#6b4a33" stroke-width="2" fill="none"/><path d="M70 70 Q66 110 62 150" stroke="#8a6448" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>`};
+   case 'silk': return {back:`<path d="M56 88 Q50 140 58 166 L142 166 Q150 140 144 88Z" fill="${H}"/>`,front:`<path d="M58 110 Q56 54 100 52 Q144 54 142 110 Q140 140 146 160 Q128 132 122 82 Q100 76 78 82 Q72 132 54 160 Q60 140 58 110Z" fill="${H}"/><path d="M80 64 Q70 100 66 140" stroke="#7a5640" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M130 72 Q134 110 136 140" stroke="#7a5640" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+   case 'fade': return {back:'',front:`<path d="M62 100 Q60 60 100 58 Q140 60 138 100 Q130 82 100 80 Q70 82 62 100Z" fill="${H}"/><path d="M62 100 Q62 88 66 82 M138 100 Q138 88 134 82" stroke="#5a3a26" stroke-width="5"/>`};
+  }
+  return {back:'',front:cap()};
+}
+const TONES={knotless:['#9a6038','#6e3f22'],cornrows:['#7a4528','#4f2a16'],ghana:['#5e3520','#3a1f10'],twists:['#a86e45','#784a2a'],bantu:['#6b3e26','#432413'],afro:['#8a5232','#5a321b'],puffs:['#9a6038','#6e3f22'],locs:['#4f2c19','#2f190c'],starter:['#7a4528','#4f2a16'],wig:['#a86e45','#784a2a'],silk:['#5e3520','#3a1f10'],fade:['#6b3e26','#432413']};
+function face(id,kind,uid){
+  const [lt,dk]=TONES[id]||['#7a4528','#4f2a16'], men=kind==='Men', kid=kind==='Kids';
+  const ey=kid?3.8:3.2, er=kid?8:7;
+  const eye=(x,flip)=>`<path d="M${x-er} 103 Q${x} ${103-er*.75} ${x+er} 103 Q${x} ${103+er*.5} ${x-er} 103Z" fill="#f6efe8"/><circle cx="${x+(flip?-.6:.6)}" cy="103" r="${ey}" fill="#2a160c"/><circle cx="${x+1.4}" cy="101.8" r="1.1" fill="#fff"/><path d="M${x-er-1} 103.5 Q${x} ${102-er*.85} ${x+er+1} 102.5" stroke="#1b0e08" stroke-width="${men?1.8:2.4}" fill="none" stroke-linecap="round"/>${men?'':`<path d="M${x+er} 102.5 l3 -2.5" stroke="#1b0e08" stroke-width="1.6" stroke-linecap="round"/>`}`;
+  return `<defs><radialGradient id="sk${uid}" cx=".38" cy=".36" r=".75"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></radialGradient></defs>
+   <ellipse cx="63" cy="108" rx="6" ry="10" fill="${dk}"/><ellipse cx="137" cy="108" rx="6" ry="10" fill="${dk}"/>
+   <rect x="86" y="130" width="28" height="32" rx="10" fill="${dk}"/>
+   <ellipse cx="100" cy="104" rx="${kid?37:38}" ry="${kid?40:46}" fill="url(#sk${uid})"/>
+   <path d="M${men?79:81} ${men?93:92} q9 ${men?-5:-7} 17 ${men?-1:-2}" stroke="#1b0e08" stroke-width="${men?3.6:2.6}" fill="none" stroke-linecap="round"/><path d="M${men?121:119} ${men?93:92} q-9 ${men?-5:-7} -17 ${men?-1:-2}" stroke="#1b0e08" stroke-width="${men?3.6:2.6}" fill="none" stroke-linecap="round"/>
+   ${eye(88,false)}${eye(112,true)}
+   <path d="M100 104 q-1.5 9 -5.5 13 q2 3 5.5 2 q3.5 1 5.5 -2 q-4 -4 -5.5 -13" fill="${dk}" opacity=".45"/>
+   <path d="M95 117 q5 3 10 0" stroke="${dk}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
+   ${men||kid?'':`<ellipse cx="80" cy="117" rx="7" ry="4" fill="#d0604a" opacity=".22"/><ellipse cx="120" cy="117" rx="7" ry="4" fill="#d0604a" opacity=".22"/>`}
+   <path d="M${kid?91:89} 128 q5.5 -4 11 -1 q5.5 -3 11 1 q-11 3.5 -22 0Z" fill="${men?'#4a2418':'#7a3428'}"/>
+   <path d="M${kid?91:89} 128 q11 ${kid?8:9} 22 0 q-11 2.5 -22 0Z" fill="${men?'#5a2d1f':'#93463a'}"/>
+   <path d="M96 131.5 q4 1.6 8 0" stroke="#fff" stroke-opacity=".3" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+   <path d="M72 96 q-4 18 4 34" stroke="#fff" stroke-opacity=".10" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+}
+let uidN=0;
+function headSVG(st, label=true){
+  const h = hair(st.id), men = st.cat==='Men', uid=++uidN;
+  return `<svg viewBox="0 0 200 200" ${label?`role="img" aria-label="Illustrated portrait wearing ${esc(st.name)}"`:'aria-hidden="true"'}>
+   <rect width="200" height="200" fill="${st.bg}"/><circle cx="100" cy="96" r="78" fill="#fff" opacity=".35"/>
+   ${h.back}
+   <path d="M${men?28:36} 200 Q${men?34:44} 160 100 156 Q${men?166:156} 160 ${men?172:164} 200Z" fill="${st.cat==='Kids'?'#f2b705':men?'#1f5a3d':'#a8361f'}"/>
+   ${face(st.id,st.cat,uid)}
+   ${men?'<path d="M70 120 Q72 160 100 166 Q128 160 130 120 Q126 146 112 150 Q100 140 88 150 Q74 146 70 120Z" fill="#1b100b" opacity=".85"/><path d="M90 138 q10 -4 20 0" stroke="#1b100b" stroke-width="4" fill="none"/>':'<circle cx="62" cy="120" r="4" fill="#f2b705"/><circle cx="138" cy="120" r="4" fill="#f2b705"/>'}
+   ${h.front}
+   <path d="M76 64 Q90 56 104 58" stroke="#fff" stroke-opacity=".14" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+const pic=(st,label=true)=>st.img?`<img src="img/${st.img}.jpg" alt="${label?esc(st.name):''}" width="640" height="640">`:headSVG(st,label);
+/* hero crown braids */
+if($('crown')){ let s=''; for(let i=0;i<22;i++){ const a=Math.PI*(1.05+i*0.9/21); const x=200+Math.cos(a)*70, y=160+Math.sin(a)*70; const tx=200+Math.cos(a)*118, ty=150+Math.sin(a)*112; s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+tx)/2).toFixed(1)} ${(ty-20).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`; }
+  s+='<circle cx="200" cy="44" r="34" fill="#1b100b" stroke="#3a2418" stroke-width="4" stroke-dasharray="8 6"/>';
+  for(let i=0;i<9;i++) s+=`<path d="M${150+i*12.5} 120 Q${172+i*7} 80 200 66" stroke-width="7"/>`;
+  $('crown').innerHTML = s;
+  $('heroFaceBase').innerHTML = `<g transform="translate(200 190) scale(1.64) translate(-100 -104)">${face('knotless','Braids',0)}</g>`; }
+
+/* ---------- lookbook ---------- */
+let cat='All', q='';
+$('chips').innerHTML = CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+function renderGrid(){
+  const list = STYLES.filter(s=>(cat==='All'||s.cat===cat) && (s.name+' '+s.cat+' '+s.desc).toLowerCase().includes(q));
+  $('grid').innerHTML = list.length ? list.map(s=>`<article class="style">${pic(s)}<div class="body"><span class="tag">${esc(s.cat)}</span><h3>${esc(s.name)}</h3><div class="meta"><span>${s.hrs}</span><span class="price">Negotiable</span></div><p>${esc(s.desc)}</p><button class="btn clay" type="button" data-book="${s.id}">Book this style</button></div></article>`).join('')
+    : `<div class="empty" style="grid-column:1/-1">No styles match “${esc(q)}”. Try another word, or book a consultation and describe what you want.</div>`;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return; cat=b.dataset.c; for(const c of $('chips').children) c.setAttribute('aria-pressed', c===b); renderGrid();});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase(); renderGrid();});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-book]'); if(!b) return; $('style').value=b.dataset.book; updatePicked(); $('book').scrollIntoView(); setTimeout(()=>$('date').focus({preventScroll:true}),400);});
+
+/* ---------- booking ---------- */
+const pad = n => String(n).padStart(2,'0');
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const parseDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+$('style').innerHTML = '<optgroup label="Hairstyles">' + STYLES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('') + '</optgroup><optgroup label="Other services">' + EXTRA.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('') + '</optgroup>';
+$('where').addEventListener('change',()=>{ $('addrWrap').hidden = $('where').value!=='mobile'; });
+$('stylist').innerHTML = STYLISTS.map(s=>`<option>${s}</option>`).join('');
+$('date').min = today(); $('date').value = today();
+let slot = '';
+function hoursFor(ds){ if(!ds) return []; const out=[]; for(let h=7; h<=19; h++) out.push(`${pad(h)}:00`); return out; }
+function freeStylist(ds,t,want){
+  const pros = want==='Any stylist' ? STYLISTS.slice(1) : [want];
+  return pros.find(p=>!state.bookings.some(b=>b.date===ds && b.time===t && b.stylist===p)) || null;
+}
+function renderSlots(){
+  const ds=$('date').value, want=$('stylist').value, hrs=hoursFor(ds), now=new Date();
+  const isToday = ds===today();
+  $('slotNote').textContent = ds ? 'Hours are flexible — pick a preferred time and we\'ll confirm' : '';
+  let any=false;
+  $('slots').innerHTML = hrs.map(t=>{ const past = isToday && +t.slice(0,2) <= now.getHours(); const ok = !past && freeStylist(ds,t,want); if(ok) any=true; if(!ok && slot===t) slot='';
+    return `<button type="button" class="slot" data-t="${t}" aria-pressed="${slot===t}" ${ok?'':'disabled'}>${t}</button>`; }).join('') || '<span class="legend">Choose a date first</span>';
+  if(hrs.length && !any) $('slots').insertAdjacentHTML('beforeend','<span class="legend" style="grid-column:1/-1">Fully booked — try another day or stylist.</span>');
+}
+function updatePicked(){
+  const st = STYLES.find(s=>s.id===$('style').value);
+  const ex = EXTRA.find(s=>s.id===$('style').value);
+  $('picked').innerHTML = st ? `${pic(st,false)}<div><b>${esc(st.name)}</b><span>${st.hrs} · price negotiable</span></div>` : `<div><b>${esc(ex?ex.name:'Service')}</b><span>${esc(ex?ex.hrs:'')} · price negotiable</span></div>`;
+}
+$('style').addEventListener('change',updatePicked);
+$('date').addEventListener('change',renderSlots);
+$('stylist').addEventListener('change',renderSlots);
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot'); if(!b||b.disabled) return; slot=b.dataset.t; for(const s of $('slots').querySelectorAll('.slot')) s.setAttribute('aria-pressed', s===b);});
+
+let artifact = null;
+const ready = (window.claude && claude.use) ? claude.use('artifact').then(a=>{artifact=a; if(a) $('owner').hidden=false;}).catch(()=>{}) : Promise.resolve();
+const prettyDate = ds => parseDate(ds).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+
+function renderOwner(){
+  const up = state.bookings.filter(b=>b.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $('ownerSum').textContent = `Salon view: ${up.length} upcoming booking${up.length===1?'':'s'}`;
+  $('blist').innerHTML = up.length ? up.map(b=>`<li><div><time>${esc(prettyDate(b.date))} · ${esc(b.time)}</time><br>${esc(b.name)} · ${esc(b.phone)}<br><small>${esc(b.styleName)} with ${esc(b.stylist)} · ${esc(b.place||'')}${b.notes?' — '+esc(b.notes):''}</small></div><button type="button" data-cancel="${esc(b.ref)}">Cancel</button></li>`).join('') : '<li>No upcoming bookings yet.</li>';
+}
+async function save(){
+  await ready;
+  if(!artifact) return false;
+  const json = JSON.stringify(state).replace(/</g,'\\u003c');
+  const html = SRC.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/, (m,a,b)=>a+json+b);
+  try { await artifact.publish(html); return true; } catch(e){ return false; }
+}
+$('blist').addEventListener('click',async e=>{const b=e.target.closest('[data-cancel]'); if(!b) return; b.disabled=true; b.textContent='Cancelling…'; state.bookings = state.bookings.filter(x=>x.ref!==b.dataset.cancel); renderOwner(); renderSlots(); await save();});
+
+function waBlock(bk){
+  const msg = `Hello Mercy Beauty Spot, I'd like to book:\n${bk.styleName}\n${prettyDate(bk.date)} at ${bk.time} with ${bk.stylist}\nWhere: ${bk.place}\nName: ${bk.name}\nPhone: ${bk.phone}${bk.notes?'\nNotes: '+bk.notes:''}\nRef: ${bk.ref}`;
+  const num = String(SALON.whatsapp||'').replace(/\D/g,'');
+  if(num) return `<p style="margin:0"><b>Last step:</b> send your booking to the salon on WhatsApp so we can confirm it.</p><a class="btn sun" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send booking on WhatsApp</a><a class="btn ghost" href="tel:${telNum}">Call 0758 644770</a>${SALON.phone2?`<a class="btn ghost" href="tel:+${SALON.phone2}">Call 0782 685998</a>`:''}`;
+  return SALON.phoneText ? `<p style="margin:0">Please call or WhatsApp <b>${esc(SALON.phoneText)}</b> with your reference to confirm.</p>` : '';
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(), phone=$('phone').value.replace(/\s+/g,' ').trim(), ds=$('date').value;
+  const err = !ds ? 'Please choose a date.' : !slot ? 'Please pick a free time slot.' : name.length<2 ? 'Please enter your name.' : !/^(\+?256|0)\s?7\d{2}\s?\d{3}\s?\d{3}$/.test(phone) ? 'Please enter a Ugandan mobile number, e.g. 0772 123 456.' : '';
+  if(!err && $('where').value==='mobile' && $('addr').value.trim().length<3){ $('err').textContent='Please tell us where to come for the mobile visit.'; return; }
+  $('err').textContent = err; if(err) return;
+  const stylist = freeStylist(ds,slot,$('stylist').value);
+  if(!stylist){ $('err').textContent='That slot was just taken — please pick another.'; renderSlots(); return; }
+  const st = STYLES.find(s=>s.id===$('style').value);
+  const ref = 'MB-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const ex = EXTRA.find(s=>s.id===$('style').value), mobile = $('where').value==='mobile';
+  const bk = {ref, name, phone, date:ds, time:slot, stylist, style:st?st.id:(ex?ex.id:'consult'), styleName:st?st.name:(ex?ex.name:'Consultation'), place: mobile ? 'Mobile: '+$('addr').value.trim().slice(0,120) : 'At the spot in Maya', notes:$('notes').value.trim().slice(0,200), at:Date.now()};
+  $('submit').disabled=true; $('submit').textContent='Booking…';
+  state.bookings.push(bk);
+  const saved = await save();
+  $('formBox').innerHTML = `<div class="done" role="status"><span class="legend">Booking received</span><div class="ref">${esc(ref)}</div>
+    <p style="margin:0">Thank you, ${esc(name)}! Your slot is held — we'll confirm on <b>${esc(phone)}</b>.</p>
+    <dl><dt>Style</dt><dd>${esc(bk.styleName)}</dd><dt>When</dt><dd>${esc(prettyDate(ds))} at ${esc(slot)}</dd><dt>Stylist</dt><dd>${esc(stylist)}</dd><dt>Where</dt><dd>${esc(bk.place)}</dd><dt>Price</dt><dd>Negotiable</dd></dl>
+    ${waBlock(bk)}
+    <button class="btn clay" type="button" onclick="location.reload()">Make another booking</button></div>`;
+  renderOwner();
+});
+
+if(SALON.phoneText) $('callus').textContent = 'Call: ' + SALON.phoneText + ' · WhatsApp: 0758 644770';
+const PH='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>';
+const telNum = '+' + String(SALON.whatsapp||'').replace(/\D/g,'');
+function contactBtns(text){ const num=String(SALON.whatsapp||'').replace(/\D/g,''); if(!num) return '';
+  return `<a class="btn clay" href="tel:${telNum}">${PH}Call 0758 644770</a><a class="btn wa" href="https://wa.me/${num}${text?'?text='+encodeURIComponent(text):''}" target="_blank" rel="noopener">${WA}WhatsApp</a>`; }
+document.querySelectorAll('[data-contact]').forEach(el=>el.innerHTML=contactBtns("Hello Mercy Beauty Spot, I'd like to ask about your services."));
+document.querySelectorAll('.contact[data-contact]').forEach(el=>{ if(SALON.phone2) el.insertAdjacentHTML('beforeend',`<a class="btn ghost" href="tel:+${SALON.phone2}">${PH}Call 0782 685998</a>`); });
+const WORK = Array.from({length:22},(_,i)=>`img/work/w${String(i+1).padStart(2,'0')}.jpg`);
+$('strip').innerHTML = WORK.map((src,i)=>`<img src="${src}" alt="Hairstyle by Mercy Beauty Spot, photo ${i+1}" width="450" height="600">`).join('');
+const stepW = () => ($('strip').firstElementChild?.getBoundingClientRect().width||240) + 12;
+$('wPrev').addEventListener('click',()=>$('strip').scrollBy({left:-stepW()*2,behavior:'smooth'}));
+$('wNext').addEventListener('click',()=>$('strip').scrollBy({left:stepW()*2,behavior:'smooth'}));
+$('strip').addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();$('wNext').click();} if(e.key==='ArrowLeft'){e.preventDefault();$('wPrev').click();} });
+renderGrid(); updatePicked(); renderSlots(); renderOwner();
+}
+</script>
+</body>
+</html>
